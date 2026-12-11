@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At thirty-four the guard is false. At thirty-five it is true and the comparison is required.",
+      "clause": "threshold",
+      "conclusion": "The implication makes the strict comparison an obligation for every eligible total without a finite upper cutoff.",
+      "definitions": "The source variable denotes the total size being partitioned, which is the index of the partition type in Lean.",
+      "dependencies": "The equivalence of the quantified ranges uses only positivity and the standard order on natural numbers.",
+      "hypotheses": "An integer strictly above thirty-four is positive and corresponds to exactly one natural number with the same strict guard.",
+      "nonvacuity": "Thirty-five supplies an eligible value, and all larger natural totals also satisfy the guard.",
+      "quantifiers": "The universal binder covers every natural number, with the comparison required whenever the guard holds.",
+      "scope_and_credit": "The threshold and quantifier are those in the original authors’ Conjecture Two dot Seven on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated ones form a valid partition for every eligible total. A rearrangement of parts represents the same multiset.",
+      "clause": "ordinary-partitions",
+      "conclusion": "The same complete partition universe supplies the input to both parity filters and makes their cardinalities comparable.",
+      "definitions": "The natural-number partition type stores positive parts in a multiset with sum equal to the given total, retaining multiplicities and disregarding order.",
+      "dependencies": "The Mathlib partition type and its finite enumeration supply the carrier used by the two filters.",
+      "hypotheses": "The proof obligation needs no distinctness assumption, marking choice, or selection of a special class of partitions.",
+      "nonvacuity": "Every eligible total has the all-ones partition, so the universe in the target has an element.",
+      "quantifiers": "For each eligible total the finite universe contains every ordinary partition of that total exactly once.",
+      "scope_and_credit": "Section Two concerns unrestricted partitions. Marked overpartitions and partitions into distinct parts serve different questions in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the all-ones partition the largest part is one. The value of the supremum on an empty set is immaterial under this guard.",
+      "clause": "largest-part",
+      "conclusion": "This maximum serves as the upper endpoint for the search for missing integers, in agreement with the introduction.",
+      "definitions": "The supremum of the identity over the finite nonempty set of part sizes is the largest part, and converting a multiset to its support preserves that largest size.",
+      "dependencies": "This step uses finite-set supremum in the natural-number order and the support of the parts multiset.",
+      "hypotheses": "A partition of a positive total must have a part, so its support is nonempty and its maximum is positive.",
+      "nonvacuity": "Every eligible total has an all-ones partition with nonempty support and a defined largest part.",
+      "quantifiers": "The maximum is taken separately for each partition of each eligible total from the support of that partition.",
+      "scope_and_credit": "The original authors use the largest part as the bound in their definition of missing integers on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the largest part is one the interval is empty. For the one-part partition all positive sizes below the single part are missing.",
+      "clause": "missing-positive-sizes",
+      "conclusion": "The resulting natural number is the missing-integer count that is later classified by parity.",
+      "definitions": "The half-open interval starts at one and stops before the maximum. The filter keeps sizes absent from the parts support and the cardinality counts them once each.",
+      "dependencies": "The count uses the finite natural interval, support membership, and cardinality from Mathlib.",
+      "hypotheses": "The interval excludes zero and the largest part. Multiplicity affects whether a size has any occurrence only through membership in the support.",
+      "nonvacuity": "At total thirty-five the all-ones partition has zero missing sizes, while the one-part partition has thirty-four missing sizes.",
+      "quantifiers": "For each partition the filter ranges over candidate sizes individually and counts the distinct sizes that pass.",
+      "scope_and_credit": "Page one counts every absent positive size below the largest part. The statistic therefore covers all such sizes, including gaps between present sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the two classes fails the required inequality at any eligible total. The first comparison is required at thirty-five.",
+      "clause": "strict-parity-comparison",
+      "conclusion": "Lean puts the odd cardinality on the left of a strict less-than sign and the even cardinality on the right, preserving the even-greater-than-odd claim.",
+      "definitions": "Residue one modulo two picks the odd missing counts and residue zero picks the even missing counts. Each filter is counted by its cardinality.",
+      "dependencies": "This clause uses the finite partition universe and the preceding missing-count definition together with natural parity and cardinality.",
+      "hypotheses": "Only the strict threshold restricts the comparison. Zero is an even missing count, so partitions with no missing sizes enter the even class.",
+      "nonvacuity": "At thirty-five the all-ones partition is even. The partition with parts thirty-three and two has thirty-one missing sizes and belongs to the odd class.",
+      "quantifiers": "The two filters classify every partition of each eligible total, and the strict comparison is asserted separately for each total.",
+      "scope_and_credit": "Page four defines the two parity counts. Page five states the strict comparison as Conjecture Two dot Seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba0d86340249f53de2f14b8808545b58308b5ad9db14e04cbfd2f4d4371a4cea",
+  "repository": "lean4human/L4H-20261211-061441-DEF1-OrdinaryPartitionMissingIntegerParityBias",
+  "reviewer_operation": "site-review-ql5-9kYsKTyZ9TD9tu8DncW7mdQZ2CZ2cY4b1ePt-cA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on page one supplies the missing-integer definition, page four defines both parity counts for ordinary partitions, and Conjecture Two dot Seven on page five states the full universal comparison. The clauses cover the threshold, all ordinary partitions, the largest part, the absent positive sizes, and the strict comparison of the two classes. These are the full obligations of the named conjecture.",
+  "source_digest": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1",
+  "target_id": "proposition"
+}
