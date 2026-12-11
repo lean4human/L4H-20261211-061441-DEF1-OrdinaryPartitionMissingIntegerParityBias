@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061441-DEF1-OrdinaryPartitionMissingIntegerParityBias",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\mathcal P(n)$ be the set of all ordinary partitions of $n$. For $\\lambda\\in\\mathcal P(n)$, let $L(\\lambda)$ be its largest part and let $g(\\lambda)$ be the number of positive integers strictly less than $L(\\lambda)$ that do not occur as parts of $\\lambda$. Let $M_e(n)$ count the partitions with $g(\\lambda)$ even, and let $M_o(n)$ count those with $g(\\lambda)$ odd.\n\nProve that for every integer $n>34$,\n$$\nM_e(n)>M_o(n).\n$$",
+          "title": "Parity bias of missing integers in ordinary partitions",
+          "value": "The conjecture predicts that ordinary partitions with an even number of missing integers strictly outnumber those with an odd number for every integer above thirty-four."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $\\mathcal P(n)$ 为 $n$ 的所有普通分拆组成的集合。对 $\\lambda\\in\\mathcal P(n)$，记 $L(\\lambda)$ 为其最大部件，记 $g(\\lambda)$ 为严格小于 $L(\\lambda)$ 且未作为 $\\lambda$ 的部件出现的正整数个数。令 $M_e(n)$ 为 $g(\\lambda)$ 是偶数的分拆数，$M_o(n)$ 为 $g(\\lambda)$ 是奇数的分拆数。\n\n证明对每个整数 $n>34$，\n$$\nM_e(n)>M_o(n).\n$$",
+          "title": "普通分拆中缺失整数个数的奇偶偏差",
+          "value": "该猜想预言，对每个大于三十四的整数，缺失整数个数为偶数的普通分拆严格多于缺失整数个数为奇数的普通分拆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Subhash Chand Bhoria",
+          "Pramod Eyyunni",
+          "Subhrangsu Santra"
+        ],
+        "locator": "Section Two, subsection One, Conjecture Two dot Seven, page five.",
+        "path": "README.md",
+        "prior_credit": "Bhoria, Eyyunni, and Santra posed the conjecture. Their Corollary Two dot Five gives the generating function for the difference of the two counts.",
+        "revision": "d0fdbf51adff0203773e07e0febd013e4c404070",
+        "sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1"
+      },
+      "state": "preparing",
+      "target_digest": "ba3d185a7627716cd55ec44f6c0a49e5721df5e34f91407a7f1f65a8f6e4c016"
+    }
+  }
 }
