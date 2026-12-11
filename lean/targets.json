@@ -24,6 +24,30 @@
           "value": "该猜想预言，对每个大于三十四的整数，缺失整数个数为偶数的普通分拆严格多于缺失整数个数为奇数的普通分拆。"
         }
       },
+      "review": {
+        "boundary_cases": "Thirty-five is the first eligible size, and the guard excludes thirty-four. If the largest part is one, the interval of candidate missing sizes is empty and the missing count is even.",
+        "correspondence": {
+          "conclusion": "The cardinality of the odd class is strictly less than the cardinality of the even class. Putting the odd class on the left of the less-than sign preserves the original comparison.",
+          "correspondence": "Each partition keeps its multiset of parts in the enumeration. Only the calculation of its largest part and the test for present sizes use the set of distinct parts.",
+          "definitions": "The introduction on page one defines missing integers, and page four defines the odd and even counts. The target uses partition support for the largest part and membership, a filtered interval for the missing count, and residues modulo two for the classes.",
+          "hypotheses": "The range is every integer strictly above thirty-four. Such an integer is positive, so quantifying over natural numbers with this guard covers the full source range.",
+          "reviewer": "site-review-ql5-9kYsKTyZ9TD9tu8DncW7mdQZ2CZ2cY4b1ePt-cA",
+          "scope": "The source is the separately numbered ordinary-partition conjecture. The generating function and congruence are background, and the overpartition threshold identity answers the separate Question Three.",
+          "source_statement": "The authors state Conjecture Two dot Seven in Section Two, subsection One, on printed and PDF page five. It compares the numbers of ordinary partitions in the two missing-integer parity classes."
+        },
+        "dependencies": "The target imports Mathlib for ordinary partitions, finite sets, and arithmetic. The interpretation uses the definitions in the original paper and requires no team theorem as a premise.",
+        "domains": "The outer variable ranges over natural numbers, the inner universe comprises all ordinary partitions of that natural number, and missing sizes range over positive natural numbers below each largest part.",
+        "evidence": {
+          "audit_sha256": "396b2c57497e0dc1494a6201519e1572864f241b100f3d08107a5b3f1eae75f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba0d86340249f53de2f14b8808545b58308b5ad9db14e04cbfd2f4d4371a4cea"
+        },
+        "nonvacuity": "The integer thirty-five satisfies the guard. For every eligible integer the multiset consisting entirely of ones is an ordinary partition and belongs to the even class.",
+        "preparer": "site-publication-d0fdbf51adff0203773e07e0febd013e4c404070",
+        "reviewer": "site-review-ql5-9kYsKTyZ9TD9tu8DncW7mdQZ2CZ2cY4b1ePt-cA",
+        "source_sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1",
+        "target_digest": "ba3d185a7627716cd55ec44f6c0a49e5721df5e34f91407a7f1f65a8f6e4c016"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "d0fdbf51adff0203773e07e0febd013e4c404070",
         "sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba3d185a7627716cd55ec44f6c0a49e5721df5e34f91407a7f1f65a8f6e4c016"
     }
   }

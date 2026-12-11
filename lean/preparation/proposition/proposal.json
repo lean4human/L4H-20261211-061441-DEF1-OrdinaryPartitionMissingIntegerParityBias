@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integer being partitioned is a positive integer $n$ with $n>34$.",
+      "id": "threshold",
+      "lean_fragment": "∀ n : ℕ, 34 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\mathcal P(n)$ be the set of all ordinary partitions of $n$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "let partitions : Finset (Nat.Partition n) := Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $L(\\lambda)$ be its largest part",
+      "id": "largest-part",
+      "lean_fragment": "p.parts.toFinset.sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $g(\\lambda)$ be the number of positive integers strictly less than $L(\\lambda)$ that do not occur as parts of $\\lambda$.",
+      "id": "missing-positive-sizes",
+      "lean_fragment": "((Finset.Ico 1 (p.parts.toFinset.sup id)).filter\n        (fun j => j ∉ p.parts.toFinset)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_e(n)$ count the partitions with $g(\\lambda)$ even, and let $M_o(n)$ count those with $g(\\lambda)$ odd.\n\nProve that for every integer $n>34$,\n$$\nM_e(n)>M_o(n).\n$$",
+      "id": "strict-parity-comparison",
+      "lean_fragment": "(partitions.filter (fun p => missingCount p % 2 = 1)).card <\n      (partitions.filter (fun p => missingCount p % 2 = 0)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0fdbf51adff0203773e07e0febd013e4c404070",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full conjecture using all ordinary partitions of each eligible integer. For each partition it counts absent positive sizes below the largest part and then compares the two parity classes strictly.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra posed Conjecture Two dot Seven on page five of the first arXiv version of On the number of missing integers in partitions. Their Corollary Two dot Five gives the generating function for the difference of the counts.",
+      "motivation": "Sorting ordinary partitions by the parity of the number of missing positive integers reveals a conjectured bias. The paper gives a generating function for the difference between the two counts and asks for strict positivity at every integer above thirty-four.",
+      "statement": "For a positive integer $n$, let $\\mathcal P(n)$ be the set of all ordinary partitions of $n$. For $\\lambda\\in\\mathcal P(n)$, let $L(\\lambda)$ be its largest part and let $g(\\lambda)$ be the number of positive integers strictly less than $L(\\lambda)$ that do not occur as parts of $\\lambda$. Let $M_e(n)$ count the partitions with $g(\\lambda)$ even, and let $M_o(n)$ count those with $g(\\lambda)$ odd.\n\nProve that for every integer $n>34$,\n$$\nM_e(n)>M_o(n).\n$$",
+      "title": "Parity bias of missing integers in ordinary partitions"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化该猜想的完整范围，遍历每个符合条件的正整数的所有普通分拆，逐个统计小于最大部件的缺失正整数，再严格比较两个奇偶类的大小。",
+      "credit": "Subhash Chand Bhoria、Pramod Eyyunni 和 Subhrangsu Santra 在《论分拆中缺失整数的个数》arXiv 第一版第五页提出猜想二点七。三位作者在推论二点五给出了两类计数之差的生成函数。",
+      "motivation": "按缺失正整数个数的奇偶性给普通分拆分类，可以考察两类分拆总数的偏差。原论文求出两类计数之差的生成函数，并猜想对每个大于三十四的整数该差严格为正。",
+      "statement": "对正整数 $n$，记 $\\mathcal P(n)$ 为 $n$ 的所有普通分拆组成的集合。对 $\\lambda\\in\\mathcal P(n)$，记 $L(\\lambda)$ 为其最大部件，记 $g(\\lambda)$ 为严格小于 $L(\\lambda)$ 且未作为 $\\lambda$ 的部件出现的正整数个数。令 $M_e(n)$ 为 $g(\\lambda)$ 是偶数的分拆数，$M_o(n)$ 为 $g(\\lambda)$ 是奇数的分拆数。\n\n证明对每个整数 $n>34$，\n$$\nM_e(n)>M_o(n).\n$$",
+      "title": "普通分拆中缺失整数个数的奇偶偏差"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061441-DEF1-OrdinaryPartitionMissingIntegerParityBias",
+  "review_scope": {
+    "boundary_cases": "Thirty-five is the first eligible size, and the guard excludes thirty-four. If the largest part is one, the interval of candidate missing sizes is empty and the missing count is even.",
+    "correspondence": {
+      "conclusion": "The cardinality of the odd class is strictly less than the cardinality of the even class. Putting the odd class on the left of the less-than sign preserves the original comparison.",
+      "correspondence": "Each partition keeps its multiset of parts in the enumeration. Only the calculation of its largest part and the test for present sizes use the set of distinct parts.",
+      "definitions": "The introduction on page one defines missing integers, and page four defines the odd and even counts. The target uses partition support for the largest part and membership, a filtered interval for the missing count, and residues modulo two for the classes.",
+      "hypotheses": "The range is every integer strictly above thirty-four. Such an integer is positive, so quantifying over natural numbers with this guard covers the full source range.",
+      "reviewer": "site-review-ql5-9kYsKTyZ9TD9tu8DncW7mdQZ2CZ2cY4b1ePt-cA",
+      "scope": "The source is the separately numbered ordinary-partition conjecture. The generating function and congruence are background, and the overpartition threshold identity answers the separate Question Three.",
+      "source_statement": "The authors state Conjecture Two dot Seven in Section Two, subsection One, on printed and PDF page five. It compares the numbers of ordinary partitions in the two missing-integer parity classes."
+    },
+    "dependencies": "The target imports Mathlib for ordinary partitions, finite sets, and arithmetic. The interpretation uses the definitions in the original paper and requires no team theorem as a premise.",
+    "domains": "The outer variable ranges over natural numbers, the inner universe comprises all ordinary partitions of that natural number, and missing sizes range over positive natural numbers below each largest part.",
+    "nonvacuity": "The integer thirty-five satisfies the guard. For every eligible integer the multiset consisting entirely of ones is an ordinary partition and belongs to the even class.",
+    "preparer": "site-publication-d0fdbf51adff0203773e07e0febd013e4c404070",
+    "reviewer": "site-review-ql5-9kYsKTyZ9TD9tu8DncW7mdQZ2CZ2cY4b1ePt-cA",
+    "source_sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1",
+    "target_digest": "ba3d185a7627716cd55ec44f6c0a49e5721df5e34f91407a7f1f65a8f6e4c016"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "Section Two, subsection One, Conjecture Two dot Seven, page five.",
+    "path": "README.md",
+    "prior_credit": "Bhoria, Eyyunni, and Santra posed the conjecture. Their Corollary Two dot Five gives the generating function for the difference of the two counts.",
+    "revision": "d0fdbf51adff0203773e07e0febd013e4c404070",
+    "sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1"
+  },
+  "source_digest": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1",
+  "sources": {
+    "README.md": {
+      "sha256": "ed3c7b57618bffd9cb7b2e7ce573e04649b644e92b89cfde6477c161b1f48fe1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 34 < n →\n    let missingCount := fun p : Nat.Partition n =>\n      ((Finset.Ico 1 (p.parts.toFinset.sup id)).filter\n        (fun j => j ∉ p.parts.toFinset)).card\n    let partitions : Finset (Nat.Partition n) := Finset.univ\n    (partitions.filter (fun p => missingCount p % 2 = 1)).card <\n      (partitions.filter (fun p => missingCount p % 2 = 0)).card\n",
+    "state": "preparing",
+    "target_digest": "ba3d185a7627716cd55ec44f6c0a49e5721df5e34f91407a7f1f65a8f6e4c016"
+  },
+  "target_id": "proposition"
+}
